@@ -1,0 +1,45 @@
+site_name: OracqVerify
+site_description: Generate open quantum circuits in Lean, verify their oracle bindings, and reproduce the OracqVerify case studies.
+site_url: https://quantum-atlas-ai.github.io/OracqVerify/
+repo_url: https://github.com/quantum-atlas-ai/OracqVerify
+repo_name: Source on GitHub
+edit_uri: ''
+site_dir: .lake/docs-site
+theme:
+  name: material
+  language: en
+  icon:
+    logo: material/graph-outline
+    repo: fontawesome/brands/github
+  font: false
+  features:
+    - content.code.copy
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+plugins:
+  - search
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 2
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+extra_css:
+  - stylesheets/atlas.css
+nav:
+  - Overview: index.md
+  - Getting started: get-started.md
+  - Verification:
+      - The verification model: verification.md
+      - Bind a Grover oracle: binding.md
+  - Algorithm catalogue:
+      - Generate circuits: catalogue/index.md
+      - Browse the families: catalogue/families.md
+      - Query and protocol contracts: catalogue/contracts.md
+  - Paper and reproduction: research.md

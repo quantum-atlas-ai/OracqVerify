@@ -1,69 +1,53 @@
 # OracqVerify
 
-OracqVerify is the Lean 4 implementation accompanying *Verifying Quantum Programs Before Oracle Binding*. It generates certified quantum programs with open oracle slots and independently checks programs supplied by [Oracq](https://github.com/IAI-USTC-Quantum/oracq) or another producer. Its linking theorems transfer a proof about an open caller to a checked binding when the selected implementations satisfy their contracts.
+**Verify a quantum circuit before choosing its oracle.** OracqVerify checks programs in Oracq’s register-level intermediate representation (RIR). An open circuit describes what it needs from an oracle. A Lean linking theorem carries the caller’s guarantee over to a concrete binding when the implementation satisfies that contract and restores its private workspace.
 
-Programs use Oracq's register-level intermediate representation (RIR). A binding can supply a gate circuit or a coherent read from a fixed, read-only QRAM snapshot. The checked call structure includes ordered register views, bank forwarding, and the placement of control and adjoint. Case-specific checkers certify matrix actions, clean workspace, or quantitative error bounds for the supported fragments.
+[Documentation](https://quantum-atlas-ai.github.io/OracqVerify/) · [Getting started](docs/get-started.md) · [Algorithm catalogue](docs/catalogue/families.md) · [Paper on arXiv](https://arxiv.org/abs/2611.36277)
 
-## Build and check
+## Try the verifier
 
-Install [Elan](https://github.com/leanprover/elan) for Lean, and [uv](https://docs.astral.sh/uv/) with Python 3.11 or newer for the reproduction scripts. The toolchain and Lake manifest pin Lean 4.35.0, [Qatlib](https://github.com/quantum-atlas-ai/qatlib), and all transitive Lean dependencies. The Python scripts use a pinned public Oracq revision.
-
-```sh
-# Optional. Fetch precompiled public dependencies to save build time.
-lake exe @Qatlib/get_cache
-lake build
-bash scripts/check.sh
-```
-
-The check script compares regenerated fixtures, builds the Lean targets, exercises both the Lean generation and Python binding paths, and checks that mutated programs are rejected. The first build can take longer when dependency caches are unavailable.
-
-## Generate and verify a program
+Install [Elan](https://github.com/leanprover/elan) and run these commands from the repository root. Lake reads the pinned Lean toolchain and public Qatlib dependency.
 
 ```sh
+lake build oracq-verify
 verifier=.lake/build/bin/oracq-verify
-"$verifier" list
-
 theorem=OracqVerify.Generators.DeutschJozsa.generate_correct
+
 "$verifier" generate "$theorem" 3 > dj.open.json
 "$verifier" verify "$theorem" dj.open.json 3
 ```
 
-This generator accepts any positive address width. The generated RIR has a single XOR oracle slot. The theorem proves the Deutsch–Jozsa readout rule under the constant-or-balanced promise. The Grover generator takes a marked address from zero to three.
+A successful check returns `"verified":true` in `"open"` mode. This three-bit Deutsch–Jozsa caller still has an XOR-oracle slot. To see a concrete binding, follow the two-bit Grover example. The same caller finds the marked address with either a controlled-Z gate or two coherent QRAM reads. [Grover binding walkthrough](docs/binding.md)
 
-## Static algorithm catalogue
+## Generate static circuits
 
-The `algorithm-circuits` executable exports 112 parameterized circuit families as public Qatlib source and Oracq RIR. Run `lake exe algorithm-circuits list` to see the algorithms and their readout tasks. The catalogue guide includes batch export, arbitrary weighted MaxCut input, oracle binding conventions, and the numerical acceptance suite. [Catalogue guide](OracqVerify/AlgorithmCircuits/README.md)
-
-## Verify a late binding
+A second executable emits parameterized circuits as Qatlib source JSON or Oracq RIR. The 112 families cover search, walks, arithmetic, state preparation, dynamics, variational methods, spectral algorithms, measurement, and communication protocols.
 
 ```sh
-oracq_requirement='oracq @ git+https://github.com/IAI-USTC-Quantum/oracq.git@3dbd194f0cae2217d41112123db2aadb74a44caf'
-uv run --no-project --with "$oracq_requirement" python scripts/check_grover.py --export grover
-
-verifier=.lake/build/bin/oracq-verify
-"$verifier" check-grover gate grover/open.json grover/gate.json grover/snapshot.json
-"$verifier" check-grover qram grover/open.json grover/qram.json grover/snapshot.json
+lake build algorithm-circuits
+cli=.lake/build/bin/algorithm-circuits
+"$cli" list
+"$cli" rir dicke-state-preparation 6 2 > dicke.rir.json
 ```
 
-Both checks report success probability `1` for this two-bit, one-iteration search. The gate implementation uses zero QRAM reads and the QRAM implementation uses two, with the second restoring a private flag. Changing the snapshot to mark a different address causes the QRAM check to reject the binding.
+This example prepares six qubits with exactly two excitations. The guide shows how to simulate it, bind external slots, supply a weighted MaxCut graph, or export the whole catalogue. [Circuit generation guide](docs/catalogue/index.md)
 
-## Reproduce the paper
+## Reproduce the results
 
-| Case | Reproduction entry point |
-| --- | --- |
-| Deutsch–Jozsa generation, binding, and readout | `scripts/check_generated.py` |
-| Grover gate and QRAM bindings | `scripts/check_grover.py` |
-| Wider Grover and LCHS instances | `scripts/check_wide_cases.py` |
-| Controlled approximate phase binding | `scripts/check_approximate_phase.py` |
-| LCHS, sparse block encoding, and amplitude amplification replacements | `scripts/check_replacements.py` |
-| Named RIR and supported OriginIR-ext translations | `scripts/check_translation.py` |
+Install [uv](https://docs.astral.sh/uv/) with Python 3.11 or newer, then run `bash scripts/check.sh`. The suite regenerates fixtures, builds the Lean targets, exercises alternative bindings, and checks the catalogue against small-instance references. The paper guide maps each experiment to its script and explains how to audit the proofs. [Reproduction and citation](docs/research.md)
 
-Run the scripts with the pinned Oracq environment from the example above. `bench_verification.py --paper --repetitions 3` and `bench_verification.py --scoped --repetitions 3` run the main timing workloads. The scoped timing mode uses Linux `prlimit`. To reproduce the CPU-affinity protocol, run each timing batch on one pinned logical CPU. The public executable has fewer initialization dependencies than the development executable used for the reported timings.
+The accompanying paper is *Verifying Quantum Programs Before Oracle Binding* by Zhao-Yun Chen, Ming-Yang Tan, Hao Pan, Yu Zhang, and Guo-Ping Guo. [arXiv:2611.36277](https://arxiv.org/abs/2611.36277)
 
-The LCHS linking result gives an operator-norm bound of `1/50` relative to the specified finite quadrature. CLI reports apply to decoded RIR and supplied snapshots. The paper explains the trusted boundary for byte parsing, native evaluation, and interpreting the CLI report.
+## Build the documentation
 
-Run `lake env lean scripts/audit_axioms.lean` to inspect the dependencies of the linking, generation, and case-study proofs. The two native decisions in the fixed nine-wire standalone LCHS arithmetic check appear at the end of the report.
+```sh
+uv run --no-project --python 3.12 --with-requirements docs-requirements.txt mkdocs serve
+```
 
-## License
+Edit the English guides in `docs/`. When the Lean registry changes, refresh the family reference before previewing the site.
 
-[MIT](LICENSE). Dependencies are distributed under their own licenses.
+```sh
+lake exe algorithm-circuits list | python3 scripts/render_catalogue_docs.py > docs/catalogue/families.md
+```
+
+OracqVerify is released under the MIT license. Its dependencies retain their own licenses. [License](LICENSE)
