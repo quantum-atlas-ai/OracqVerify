@@ -30,6 +30,10 @@ theorem=OracqVerify.Generators.DeutschJozsa.generate_correct
 
 This generator accepts any positive address width. The generated RIR has a single XOR oracle slot. The theorem proves the Deutsch–Jozsa readout rule under the constant-or-balanced promise. The Grover generator takes a marked address from zero to three.
 
+## Static algorithm catalogue
+
+The `algorithm-circuits` executable exports 112 parameterized circuit families as public Qatlib source and Oracq RIR. Run `lake exe algorithm-circuits list` to see the algorithms and their readout tasks. The catalogue guide includes batch export, arbitrary weighted MaxCut input, oracle binding conventions, and the numerical acceptance suite. [Catalogue guide](OracqVerify/AlgorithmCircuits/README.md)
+
 ## Verify a late binding
 
 ```sh

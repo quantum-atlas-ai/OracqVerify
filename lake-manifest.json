@@ -7,10 +7,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "862e796f979a2bb7023a6fab2cebce5e16c5d541",
+      "rev": "f82df80bcac677572915dca54edd3a34ba1e28f2",
       "name": "Qatlib",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "862e796f979a2bb7023a6fab2cebce5e16c5d541",
+      "inputRev": "f82df80bcac677572915dca54edd3a34ba1e28f2",
       "inherited": false,
       "configFile": "lakefile.toml"
     },

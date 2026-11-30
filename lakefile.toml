@@ -1,5 +1,5 @@
 name = "OracqVerify"
-defaultTargets = ["OracqVerify", "oracq-verify"]
+defaultTargets = ["OracqVerify", "oracq-verify", "algorithm-circuits"]
 enableArtifactCache = true
 restoreAllArtifacts = true
 
@@ -9,7 +9,7 @@ autoImplicit = false
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "862e796f979a2bb7023a6fab2cebce5e16c5d541"
+rev = "f82df80bcac677572915dca54edd3a34ba1e28f2"
 
 [[lean_lib]]
 name = "OracqVerify"
@@ -23,3 +23,7 @@ text = true
 [[lean_exe]]
 name = "oracq-verify"
 root = "Main"
+
+[[lean_exe]]
+name = "algorithm-circuits"
+root = "OracqVerify.AlgorithmCircuits.Main"
