@@ -18,6 +18,18 @@ From the repository root, run `bash scripts/check.sh`. It builds the Lean target
 
 For the fixed LCHS caller, the linking result bounds operator-norm error by `1/50` relative to the specified **finite quadrature**. This reference matters when interpreting the reported bound.
 
+## Open Bell and one-bit Deutsch–Jozsa fixtures
+
+CI regenerates the serialized programs and their resource ledgers, then builds the Lean proofs over the decoded fixtures. Each bound example uses two logical qubits, zero T gates and zero QRAM queries.
+
+| Bound fixture | Verified output on zero input | Strict gates |
+| --- | --- | --- |
+| Open Bell with controlled-X | Equal positive amplitudes on `00` and `11` | 3 H, 1 CZ |
+| Deutsch–Jozsa with a constant-zero function | Input register reads 0 | 3 H, 1 X |
+| Deutsch–Jozsa with the identity function | Input register reads 1 | 5 H, 1 X, 1 CZ |
+
+The Bell proof counts two matrix instructions in Qatlib’s query word. The strict ledger expands controlled-X into H, CZ and H. Both Deutsch–Jozsa bindings call the Boolean slot once. [Bell proof](https://github.com/quantum-atlas-ai/OracqVerify/blob/main/OracqVerify/OpenBellQatlib.lean) · [Deutsch–Jozsa proof](https://github.com/quantum-atlas-ai/OracqVerify/blob/main/OracqVerify/DeutschJozsa.lean)
+
 ## Inspect proof dependencies
 
 ```sh
