@@ -54,6 +54,6 @@ Run the domain regressions with Oracq installed. Both scripts accept an existing
 
 ```sh
 lake build algorithm-circuits
-python OracqVerify/AlgorithmCircuits/test_queries.py --n 3 --k 3
-python OracqVerify/AlgorithmCircuits/test_protocols.py --n 3 --k 3
+python -m tests.catalogue.queries --n 3 --k 3
+python -m tests.catalogue.protocols --n 3 --k 3
 ```

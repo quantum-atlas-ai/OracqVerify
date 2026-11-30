@@ -40,6 +40,10 @@ nav:
       - Bind a Grover oracle: binding.md
   - Algorithm catalogue:
       - Generate circuits: catalogue/index.md
-      - Browse the families: catalogue/families.md
+      - Families and modules: catalogue/families.md
+      - Circuit literature: catalogue/references.md
       - Query and protocol contracts: catalogue/contracts.md
-  - Paper and reproduction: research.md
+  - Results:
+      - Verification results: results.md
+      - Paper and reproduction: research.md
+  - Repository guide: repository.md

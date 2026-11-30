@@ -118,3 +118,10 @@
   .reading-grid { grid-template-columns: 1fr; gap: 1rem; }
   .md-typeset .intro-copy h1 { font-size: clamp(2.55rem, 10vw, 3.7rem); }
 }
+
+body:has(.family-index) .md-grid { max-width: 76rem; }
+.family-index table { table-layout: fixed; width: 100%; min-width: 34rem; }
+.family-index th:first-child { width: 36%; }
+.family-index th:nth-child(2) { width: 20%; }
+.family-index th:nth-child(3) { width: 33%; }
+.family-index code { overflow-wrap: anywhere; white-space: normal; }

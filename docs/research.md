@@ -2,6 +2,8 @@
 
 *Verifying Quantum Programs Before Oracle Binding* develops the linking theorem implemented by OracqVerify. Zhao-Yun Chen, Ming-Yang Tan, Hao Pan, Yu Zhang, and Guo-Ping Guo submitted the preprint on 26 November 2026. [Read the paper](https://arxiv.org/abs/2611.36277) · [Download the PDF](https://arxiv.org/pdf/2611.36277)
 
+The [verification results](results.md) record the subsequent static-circuit experiments and their reproduction conditions.
+
 ## Run the experiments
 
 From the repository root, run `bash scripts/check.sh`. It builds the Lean targets, regenerates fixtures, checks accepted and rejected bindings, and runs the algorithm catalogue regressions.

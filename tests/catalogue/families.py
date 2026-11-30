@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 from oracq import Bits, Builder, bind, loads, simulate
-from test_queries import equal
+
+from .queries import equal
 
 
 class Cases:

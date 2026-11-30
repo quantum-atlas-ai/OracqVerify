@@ -1,0 +1,113 @@
+family	builder	related_qatlib_module	references
+deutsch-jozsa	deutschJozsa	Qatlib.Papers.QAlgorithms97.MainResults.DeutschJozsa	1
+bernstein-vazirani	bernsteinVazirani	Qatlib.Papers.QAlgorithms97.MainResults.BernsteinVazirani	2
+simon	simonSample	Qatlib.Concepts.CircuitExport.Simon	3
+grover	groverSearch	Qatlib.Concepts.CircuitExport.Grover	4
+fixed-point-search	fixedPointSearch	Qatlib.Papers.FixedPntSrch05.MainResults.ErrorScaling	5
+amplitude-amplification	amplitudeAmplification	Qatlib.Papers.QCounting98.MainResults.Amplification	6
+quantum-counting	quantumCounting	Qatlib.Papers.QCounting98.MainResults.Theorem2	7
+phase-estimation	phaseEstimation	Qatlib.Concepts.CircuitExport.StaticPrograms	8
+amplitude-estimation	amplitudeEstimation	Qatlib.Papers.AmpEstBrass00.OffGridQPE	6
+hadamard-test	hadamardTest	Qatlib.Concepts.HspRecovery.KitaevReadout.EigenphaseHadamardTest	9
+swap-test	swapTest	Qatlib.Papers.StateTesting26.MainResults.SwapObservable	10
+destructive-swap-test	destructiveSwap	Qatlib.Papers.StateTesting26.MainResults.SwapObservable	11
+dqc1-trace	traceTest		12
+bent-hidden-shift	bentHiddenShift	Qatlib.Papers.BoolHidShift11.ShiftSample.GateModel	13
+signed-forrelation	signedForrelation	Qatlib.Papers.Forrelation14.MainResults.QueryProbe	14
+cyclic-period-finding	cyclicPeriodFinding	Qatlib.Concepts.PeriodSampling.WeakPeriod	15
+quantum-order-finding	quantumOrderFinding	Qatlib.Papers.ShorFactoring97.OrderRecovery.SourceSampling	15
+abelian-discrete-log	discreteLogSampling	Qatlib.Papers.ShorFactoring97.DlogSamplingLaw.GenericCyclicDlog	15
+hidden-linear-function	hiddenLinearFunction		16
+coined-cycle-walk	coinedCycle	Qatlib.Papers.QWalkGraphs00.MainResults.Cycle.CycleWalk	17,18
+coined-hypercube-walk	coinedHypercube	Qatlib.Papers.HypercubeWalk01.MainResults.DiscreteWalk	19
+split-step-walk	splitStep		20
+alternate-grid-walk	alternateGrid		21
+staggered-cycle-walk	staggeredCycle		22
+szegedy-walk	szegedyWalk	Qatlib.Papers.QSearchSurvey05.MainResults.WalkSearch.SzegedyWalk	23
+mnrs-walk-search	mnrsSearch	Qatlib.Concepts.WalkSearch.MnrsAmplify.WalkSearch	24
+johnson-coined-walk	johnsonWalk	Qatlib.Papers.JohnsonWalk16.ReducedDefs	25
+skw-search	skwSearch	Qatlib.Papers.QWalkSearch02.MainResults.WalkDefs	26
+akr-grid-search	akrSearch		27
+tulsi-grid-search	tulsiSearch	Qatlib.Papers.WalkSpatial08.MainResults.SearchDefs	28
+complete-graph-walk	completeGraph	Qatlib.Papers.QWalkGraphs00.MainResults.CoinedUnitary	18
+continuous-cycle-walk	continuousCycle	Qatlib.Concepts.CircuitExport.Fourier	29
+continuous-hypercube-walk	continuousHypercube	Qatlib.Papers.HypercubeWalk01.MainResults.ContinuousWalk	19
+quantum-fourier-transform	fourier	Qatlib.Concepts.QftPreparation.LocalQFTImplementation	15
+haar-wavelet-transform	haar		30
+draper-adder	draper	Qatlib.Concepts.CircuitExport.Fourier	31
+cuccaro-adder	ripple	Qatlib.Concepts.CircuitExport.Arithmetic	32
+schoolbook-multiply-accumulate	multiply	Qatlib.Concepts.CircuitExport.Arithmetic	33,34
+binary-polynomial-multiply	polyMultiply	Qatlib.Concepts.CircuitExport.Reversible	35
+hamming-weight	hamming	Qatlib.Papers.ProbStructure26.StatePrep.Dicke	36
+unsigned-comparison	comparator	Qatlib.Concepts.CircuitExport.Reversible	32
+reversible-insertion-sort	sorting	Qatlib.Concepts.CircuitExport.Reversible	37,38
+restoring-division	division	Qatlib.Concepts.CircuitExport.Arithmetic	39
+odd-constant-multiplication	oddProduct	Qatlib.Concepts.CircuitExport.Arithmetic	33
+linear-feedback-shift-register	linearFeedback	Qatlib.Concepts.CircuitExport.Reversible	40
+cat-state-preparation	catState		41
+dicke-state-preparation	dicke	Qatlib.Papers.ProbStructure26.StatePrep.Dicke	42
+grover-rudolph-loading	integrable	Qatlib.Papers.Superposition02.MainResults.RefinementComposition	43
+bayesian-network-qsample	bayesian		44
+slater-determinant-preparation	slater	Qatlib.Papers.FermLinOpt04.MainResults.Claims.States	45
+graph-state-preparation	graphState	Qatlib.Concepts.ClusterPatterns.PlusResource	46
+thermofield-double	thermofield		47
+coherent-ising-gibbs	coherentGibbs		48
+amplitude-transduction	transduction		49
+unary-amplitude-loading	unaryLoader		50
+quantum-read-only-memory	qrom	Qatlib.Papers.QCatalysis20.QromResources	51
+hidden-markov-sampling	hiddenMarkov		52,44
+ising-product-formula	ising	Qatlib.Concepts.TrotterFormula.LieStrang.TrotterFirstOrderTailSum	53
+heisenberg-strang	heisenberg	Qatlib.Concepts.TrotterFormula.FiniteStrang.FiniteStrangCommutator	54,53
+hubbard-jordan-wigner	hubbard	Qatlib.Concepts.FermionAlgebra.CarJordanWigner.FermionHubbard	55
+split-operator-schrodinger	splitOperator	Qatlib.Papers.QSystemSim96.MainResults.ShortTimeStepFactorization	56,54
+toric-code-evolution	toricEvolution		57
+qdrift	qdrift	Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost	58
+imaginary-time-filter	imaginaryTime		59,48
+density-matrix-exponentiation	densityExponentiation	Qatlib.Concepts.CopyEvolution.Discriminate.PartialSwapEvolution	60
+fermionic-swap-network	swapNetwork	Qatlib.Concepts.FermionAlgebra.CarJordanWigner.Fermion	61
+quantum-kicked-top	kickedTop		62
+digitized-quantum-annealing	anneal		63,53
+maxcut-qaoa	maxcut	Qatlib.Papers.QAOAWeighted24.MainResults.EdgeDeriv	64
+independent-set-alternating-operator	independentSet	Qatlib.Papers.AltQAOAHad19.IndepMoves	65
+balanced-bisection-xy-qaoa	bisection		65
+variational-eigensolver-shot	vqe		66
+unitary-coupled-cluster-singles	unitaryCoupledCluster	Qatlib.Concepts.FermionAlgebra.CarJordanWigner.Fermion	67
+quantum-kernel-estimation	quantumKernel		68
+data-reuploading-classifier	classifier		69
+quantum-convolutional-network	convolution		70
+quantum-autoencoder	autoencoder		71
+quantum-circuit-born-machine	bornMachine		72
+quantum-geometric-tensor-shot	naturalGradient		73
+parameter-shift-gradient	parameterShift		74
+jordan-gradient-estimation	gradient	Qatlib.Concepts.FourierRecovery.ModularFourier.FourierGradient	75
+hhl-grid-linear-solver	linearSolve	Qatlib.Papers.LinearSystems09.InputModel.QlsHhl	76
+quantum-signal-processing	signalProcessing	Qatlib.Concepts.QspSimulation.Achievability.SimQsp	77
+singular-value-transformation	singularTransform	Qatlib.Concepts.QsvtCore.ApproxToolkit.QsvtCore	78
+linear-combination-of-unitaries	lcu	Qatlib.Concepts.LcuPostselect.ScaledLCU.OrientedSelect	79
+hamiltonian-qubitization	qubitization	Qatlib.Papers.Qubitization19.MainResults.WalkSpectrum	80
+rodeo-eigenstate-filter	rodeo		81
+circulant-block-encoding	circulant	Qatlib.Concepts.LcuPostselect.ScaledLCU.OrientedSelect	82
+truncated-taylor-simulation	taylor	Qatlib.Papers.TruncTaylor14.PrepareSelectTaylor	83
+local-pauli-shadows	shadows	Qatlib.Papers.ClassShadows20.FairBitRecords.PauliProducer	84
+choi-process-tomography	processTomography	Qatlib.Concepts.ChoiKraus.ChoiKrausChar.ChoiKrausCorrected	85
+bell-difference-sampling	bellSampling		86
+virtual-distillation	virtualDistillation		87
+hahn-spin-echo	echoDecay		88
+randomized-mirror-benchmark	benchmarking	Qatlib.Papers.CliffordGroup03.MainResults.CliffordBinary	89
+cross-entropy-benchmark	crossEntropy		90
+iqp-sampling	iqp	Qatlib.Papers.Instantaneous08.MainResults.XProgram	91
+ghz-phase-interferometry	interferometry		92,41
+quantum-teleportation	teleport	Qatlib.Papers.QTeleport93.MainResults.SpinHalfTeleport	93
+superdense-coding	denseCoding	Qatlib.Papers.QTeleport93.MainResults.DenseCoding.Encoding	94
+entanglement-swapping	swapping	Qatlib.Concepts.QuditTeleport.TeleportCore.BellTeleportationInstrument	95
+bbpssw-distillation	bbpssw		96
+dejmps-distillation	dejmps		97
+ghz-secret-sharing	secretSharing		98
+bb84	prepareMeasure		99
+bbm92	entanglementKey		100
+ghz-mermin-test	mermin		101,41
+quantum-one-time-pad	pad		102
+repetition-error-correction	repetition	Qatlib.Papers.CssCodeCS96.Construction.Repetition	103
+shor-error-correction	shor		103
+steane-error-correction	steane	Qatlib.Papers.CssCodeCS96.Construction.Steane	104
+four-qubit-error-detection	fourQubit	Qatlib.Concepts.ErrorCorrection.CssBuild.Constructions	105

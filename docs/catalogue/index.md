@@ -2,7 +2,7 @@
 
 The catalogue has 112 named Lean builders. Each takes a static problem size and parameters and produces a public Qatlib circuit with ordered ports, a terminal readout, and any external operation signatures. Determining the gate sequence requires no measurement results. The same Qatlib term supplies both the source JSON and the Oracq RIR. [Lean catalogue](https://github.com/quantum-atlas-ai/OracqVerify/blob/main/OracqVerify/AlgorithmCircuits/Catalog.lean) · [Pinned public Qatlib](https://github.com/quantum-atlas-ai/qatlib/tree/f82df80bcac677572915dca54edd3a34ba1e28f2)
 
-Browse the searchable family index to find a command-line identifier and its readout task. [All circuit families](families.md)
+Browse the searchable family index to find a command-line identifier and its readout task. [Family and module index](families.md) · [Circuit literature](references.md)
 
 ## Generate and run
 
@@ -85,9 +85,11 @@ Save the object as `graph.json` and run `.lake/build/bin/algorithm-circuits rir 
 lake build algorithm-circuits
 oracq_requirement='oracq @ git+https://github.com/IAI-USTC-Quantum/oracq.git@c69f63eeb6c9e03e10eae51356c1e42e2c8d607c'
 OPENBLAS_NUM_THREADS=1 uv run --no-project --with "$oracq_requirement" --with 'numpy==2.2.6' \
-  python OracqVerify/AlgorithmCircuits/test_catalogue.py
+  python -m tests.catalogue.test_catalogue
 ```
 
 The runner generates all families at `(2,2)` and `(3,3)`, validates every RIR in Oracq, binds open slots to test implementations, and executes numerical or basis-state checks. The checks include analytic amplitudes, exhaustive small adders, support and conservation laws, fault recovery, and independent dense-matrix products. Each test checks the stated observable on its sampled inputs. The suite also exercises invalid inputs and an independently specified weighted graph. Pass `--artifacts DIRECTORY` to retain the JSON, and optionally `--verifier PATH` for an installed verifier exposing `verify-translation SOURCE RIR`.
 
-The scale probe emits a 128-wire Grover search with a million iterations in a single RIR repeat. That checks generation and compact structure. State-vector simulation has exponential memory requirements in the general case. Builders that explicitly enumerate a truth table, reachable prefixes, or reciprocal eigenvalues also have exponential generation cost in the corresponding address or precision width. Balanced Qatlib sequence trees limit the source nesting depth of long straight-line circuits. [Elaboration](https://github.com/quantum-atlas-ai/OracqVerify/blob/main/OracqVerify/AlgorithmCircuits/Core.lean) · [Acceptance runner](https://github.com/quantum-atlas-ai/OracqVerify/blob/main/OracqVerify/AlgorithmCircuits/test_catalogue.py)
+The [results page](../results.md) records the measured values and how the optional translation check was run.
+
+The scale probe emits a 128-wire Grover search with a million iterations in a single RIR repeat. That checks generation and compact structure. State-vector simulation has exponential memory requirements in the general case. Builders that explicitly enumerate a truth table, reachable prefixes, or reciprocal eigenvalues also have exponential generation cost in the corresponding address or precision width. Balanced Qatlib sequence trees limit the source nesting depth of long straight-line circuits. [Elaboration](https://github.com/quantum-atlas-ai/OracqVerify/blob/main/OracqVerify/AlgorithmCircuits/Core.lean) · [Acceptance runner](https://github.com/quantum-atlas-ai/OracqVerify/blob/main/tests/catalogue/test_catalogue.py)

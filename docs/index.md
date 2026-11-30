@@ -54,9 +54,9 @@ Export Qatlib source or Oracq RIR from 112 static families, from reversible adde
 
 ### Reproduce a result
 
-Find the script behind each paper case, repeat the timing workloads, and inspect the Lean proof dependencies.
+Inspect the 224 catalogue runs, compact-loop measurements, and the QPE and LCHS error bounds.
 
-[Open the reproduction guide →](research.md)
+[Read the results →](results.md)
 
 </div>
 </div>
