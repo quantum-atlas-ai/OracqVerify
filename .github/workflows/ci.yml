@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Lean build and Oracq regressions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: false
+      - name: Install Lean
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Check the Qatlib revision and README badge
+        run: |
+          lake env lean --version
+          python3 scripts/check_qatlib_pin.py
+      - name: Fetch Mathlib artifacts for the verifier and catalogue
+        shell: bash
+        run: |
+          lake -J query +Main:transImports +OracqVerify:transImports +OracqVerify.AlgorithmCircuits.Main:transImports |
+            jq -rs 'add | unique[] | select(startswith("Mathlib."))' > "$RUNNER_TEMP/mathlib-modules"
+          mapfile -t modules < "$RUNNER_TEMP/mathlib-modules"
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+      - name: Build Lean and run the regression suite
+        run: bash scripts/check.sh

@@ -1,5 +1,8 @@
 # OracqVerify
 
+[![CI](https://github.com/quantum-atlas-ai/OracqVerify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/quantum-atlas-ai/OracqVerify/actions/workflows/ci.yml?query=branch%3Amain)
+[![qatlib](https://img.shields.io/badge/qatlib-f82df80bc-17665b)](https://github.com/quantum-atlas-ai/qatlib/commit/f82df80bcac677572915dca54edd3a34ba1e28f2)
+
 **Verify a quantum circuit before choosing its oracle.** OracqVerify checks programs in Oracq’s register-level intermediate representation (RIR). An open circuit describes what it needs from an oracle. A Lean linking theorem carries the caller’s guarantee over to a concrete binding when the implementation satisfies that contract and restores its private workspace.
 
 [Documentation](https://quantum-atlas-ai.github.io/OracqVerify/) · [Getting started](docs/get-started.md) · [Algorithm catalogue](docs/catalogue/families.md) · [Paper on arXiv](https://arxiv.org/abs/2611.36277)
@@ -31,6 +34,10 @@ cli=.lake/build/bin/algorithm-circuits
 ```
 
 This example prepares six qubits with exactly two excitations. The guide shows how to simulate it, bind external slots, supply a weighted MaxCut graph, or export the whole catalogue. [Circuit generation guide](docs/catalogue/index.md)
+
+## Continuous integration
+
+Every push to `main` and every pull request targeting it runs the Lean build and `scripts/check.sh` on Linux. CI checks the Open Bell and Deutsch–Jozsa fixtures against their exporters, runs the verifier regressions and exercises all 112 catalogue families. The Qatlib badge links to the exact upstream commit used for these checks. CI compares the badge with the Lake dependency declaration, manifest and actual checkout. [CI runs](https://github.com/quantum-atlas-ai/OracqVerify/actions/workflows/ci.yml)
 
 ## Reproduce the results
 
