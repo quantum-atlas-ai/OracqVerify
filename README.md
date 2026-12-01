@@ -33,7 +33,7 @@ cli=.lake/build/bin/algorithm-circuits
 "$cli" rir dicke-state-preparation 6 2 > dicke.rir.json
 ```
 
-This example prepares six qubits with exactly two excitations. The guide shows how to simulate it, bind external slots, supply a weighted MaxCut graph, or export the whole catalogue. [Circuit generation guide](docs/catalogue/index.md)
+This example prepares six qubits with exactly two excitations. The guide shows how to simulate it, bind external slots, supply a weighted MaxCut graph, or export the whole catalogue. [Circuit generation guide](docs/catalogue/index.md) · [Tested inputs and properties for all 112 families](docs/catalogue/specifications.md)
 
 ## Continuous integration
 

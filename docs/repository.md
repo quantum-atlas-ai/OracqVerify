@@ -15,7 +15,7 @@ OracqVerify builds two executables. Use `oracq-verify` to reconstruct a submitte
 
 1. Edit the builder in its Lean domain module. For a new family, register its CLI identifier and summary in the domain list and add its behavior check in `tests/catalogue/`.
 2. Update the [family source map](catalogue/sources.tsv) with its builder, related Qatlib module if applicable, and literature numbers. Add new numbered entries to the [bibliography](catalogue/references.md).
-3. Rebuild the catalogue and regenerate its reference page from the repository root.
+3. Rebuild the catalogue and regenerate its reference page from the repository root. Document the tested inputs and observable under the matching identifier in [Checked specifications](catalogue/specifications.md), and link to the assertion at the revision examined. CI compares these identifiers with the executable registry.
 
 ```sh
 lake build algorithm-circuits

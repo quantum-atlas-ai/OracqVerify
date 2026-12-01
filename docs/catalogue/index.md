@@ -2,7 +2,7 @@
 
 The catalogue has 112 named Lean builders. Each takes a static problem size and parameters and produces a public Qatlib circuit with ordered ports, a terminal readout, and any external operation signatures. Determining the gate sequence requires no measurement results. The same Qatlib term supplies both the source JSON and the Oracq RIR. [Lean catalogue](https://github.com/quantum-atlas-ai/OracqVerify/blob/main/OracqVerify/AlgorithmCircuits/Catalog.lean) · [Pinned public Qatlib](https://github.com/quantum-atlas-ai/qatlib/tree/f82df80bcac677572915dca54edd3a34ba1e28f2)
 
-Browse the searchable family index to find a command-line identifier and its readout task. [Family and module index](families.md) · [Circuit literature](references.md)
+Browse the searchable family index to find a command-line identifier and its readout task. [Tested inputs and properties by family](specifications.md) · [Family and module index](families.md) · [Circuit literature](references.md)
 
 ## Generate and run
 

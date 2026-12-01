@@ -31,6 +31,10 @@ def render(rows):
     ids = [row["id"] for row in rows]
     if len(sources) != len(entries) or len(set(ids)) != len(rows) or set(ids) != sources.keys():
         raise ValueError("The executable registry and docs/catalogue/sources.tsv must list the same unique families.")
+    specs = (ROOT / "docs/catalogue/specifications.md").read_text(encoding="utf-8")
+    documented = re.findall(r"^### `([a-z0-9-]+)`$", specs, re.MULTILINE)
+    if sorted(documented) != sorted(ids):
+        raise ValueError("Document the checked properties of each registered family exactly once.")
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())
     revision = next(dep["rev"] for dep in manifest["packages"] if dep["name"] == "Qatlib")
     qatlib = f"{QATLIB_URL}/{revision}"
@@ -40,6 +44,7 @@ def render(rows):
     yield (
         f"Use any of the {len(rows)} identifiers below with `algorithm-circuits source` or "
         "`algorithm-circuits rir`. The OracqVerify column links to the executable builder. "
+        "Select a family identifier to read the assertions tested on its exported circuit. "
         "The Qatlib column links to related mathematical developments where one is listed. "
         "The shared export modules for every builder are "
         + ", ".join(
@@ -80,7 +85,7 @@ def render(rows):
                 related = f"[<code>{display}</code>]({qatlib}/{relative.replace('.', '/')}.lean)"
             references = ", ".join(f"[{n}](references.md#ref-{n})" for n in entry["references"].split(","))
             summary = row["summary"].replace("|", "\\|")
-            yield f"| `{family}`<br>{summary} | {definition} | {related} | {references} |"
+            yield f"| [`{family}`](specifications.md#{family})<br>{summary} | {definition} | {related} | {references} |"
         yield ""
         yield "</div>"
 

@@ -41,6 +41,7 @@ nav:
   - Algorithm catalogue:
       - Generate circuits: catalogue/index.md
       - Families and modules: catalogue/families.md
+      - Checked specifications: catalogue/specifications.md
       - Circuit literature: catalogue/references.md
       - Query and protocol contracts: catalogue/contracts.md
   - Results:
