@@ -39,4 +39,5 @@ Here `3` is the width of the address register. The checker reads the serialized 
 
 - To supply an implementation for an open slot and check the resulting program, follow the gate and QRAM example. [Bind a Grover oracle](binding.md)
 - To emit one of the 112 static circuit families, build the other executable with `lake build algorithm-circuits`. [Generate circuits](catalogue/index.md)
+- To build open programs, bind realizations, and estimate logical resources in Python, visit the companion [OracQ documentation ↗](https://iai-ustc-quantum.github.io/oracq/) and [Strategic Roadmap ↗](https://iai-ustc-quantum.github.io/oracq/roadmap.html).
 - To run the full suite with pinned Python dependencies, use `bash scripts/check.sh`. [Reproduce the paper](research.md)

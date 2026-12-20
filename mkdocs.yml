@@ -1,12 +1,15 @@
 site_name: OracqVerify
-site_description: Generate open quantum circuits in Lean, verify their oracle bindings, and reproduce the OracqVerify case studies.
+site_description: Lean 4 compositional verification kernel for open OracQ RIR programs, verified late oracle binding, and 112 Qatlib-backed quantum circuit families.
 site_url: https://quantum-atlas-ai.github.io/OracqVerify/
 repo_url: https://github.com/quantum-atlas-ai/OracqVerify
-repo_name: Source on GitHub
+repo_name: OracqVerify
 edit_uri: ''
 site_dir: .lake/docs-site
+exclude_docs: |
+  overrides/
 theme:
   name: material
+  custom_dir: docs/overrides
   language: en
   icon:
     logo: material/graph-outline
@@ -35,6 +38,7 @@ extra_css:
 nav:
   - Overview: index.md
   - Getting started: get-started.md
+  - Ecosystem & roadmap: ecosystem.md
   - Verification:
       - The verification model: verification.md
       - Bind a Grover oracle: binding.md

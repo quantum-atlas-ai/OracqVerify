@@ -1,5 +1,9 @@
 # The verification model
 
+<div class="ov-note" markdown>
+**Cross-site context:** OracqVerify checks programs serialized in [OracQ's RIR format ↗](https://iai-ustc-quantum.github.io/oracq/reference/rir.html). See [Ecosystem &amp; roadmap](ecosystem.md) for how Qatlib, OracQ, and OracqVerify compose across three explicit evidence tiers.
+</div>
+
 An algorithm can use an oracle long before anyone chooses a gate decomposition or a memory layout for it. In Grover search, for example, the caller needs a phase change on marked basis states. Its proof can use that property directly. OracqVerify checks whether a supplied bound program is a valid replacement for the open caller.
 
 ## What a slot promises
